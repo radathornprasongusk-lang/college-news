@@ -1,0 +1,12 @@
+const data=[
+[1,"ประกาศ","18 ธ.ค. 2569","📢","ประกาศแจ้งกำหนดการสำคัญประจำภาคเรียน","ติดตามกำหนดการและรายละเอียดที่นักศึกษาควรทราบจากทางวิทยาลัย"],
+[2,"กิจกรรม","16 ธ.ค. 2569","🎉","เชิญชวนนักศึกษาเข้าร่วมกิจกรรมของวิทยาลัย","รวบรวมกิจกรรมและข่าวประชาสัมพันธ์สำหรับนักศึกษาทุกระดับชั้น"],
+[3,"การเรียน","15 ธ.ค. 2569","📚","แจ้งเตือนการตรวจสอบตารางเรียน","ตรวจสอบตารางเรียนและห้องเรียนก่อนเข้าเรียนเพื่อเตรียมความพร้อม"],
+[4,"ประกาศ","12 ธ.ค. 2569","📄","ประชาสัมพันธ์การติดต่อหน่วยงานภายใน","ช่องทางติดต่อหน่วยงานต่าง ๆ เพื่อสอบถามข้อมูลที่จำเป็น"],
+[5,"กิจกรรม","10 ธ.ค. 2569","🏆","ข่าวกิจกรรมและผลงานนักศึกษา","ติดตามภาพรวมกิจกรรมและผลงานที่น่าสนใจของนักศึกษา"],
+[6,"การเรียน","08 ธ.ค. 2569","📝","แจ้งข้อมูลการเตรียมตัวก่อนการสอบ","เตรียมความพร้อมและตรวจสอบประกาศที่เกี่ยวข้องกับการสอบ"]];
+let cat="ทั้งหมด",saved=new Set();const grid=document.querySelector("#grid"),q=document.querySelector("#search");
+function draw(){let rows=data.filter(a=>(cat==="ทั้งหมด"||a[1]===cat)&&a.slice(1).join(" ").toLowerCase().includes(q.value.toLowerCase()));grid.innerHTML=rows.map(a=>`<article class="card"><div class="cover">${a[3]}</div><div class="body"><div class="meta"><span class="tag">${a[1]}</span><span>${a[2]}</span></div><h3>${a[4]}</h3><p>${a[5]}</p><button class="read" onclick="detail(${a[0]})">อ่านรายละเอียด →</button> <button class="read" onclick="save(${a[0]})">${saved.has(a[0])?"★ บันทึกแล้ว":"☆ บันทึกข่าว"}</button></div></article>`).join("");document.querySelector("#empty").hidden=rows.length>0}
+function detail(id){let a=data.find(x=>x[0]===id);document.querySelector("#detail").innerHTML=`<span class="tag">${a[1]}</span><h2>${a[3]} ${a[4]}</h2><small>${a[2]}</small><p>${a[5]}</p><p><b>หมายเหตุ:</b> เนื้อหานี้เป็นข้อมูลตัวอย่างสำหรับ Prototype ไม่ใช่ประกาศอย่างเป็นทางการ</p>`;document.querySelector("#modal").hidden=false}
+function save(id){saved.has(id)?saved.delete(id):saved.add(id);draw()}
+document.querySelector("#filters").onclick=e=>{if(e.target.dataset.cat){cat=e.target.dataset.cat;document.querySelectorAll("#filters button").forEach(b=>b.classList.toggle("active",b===e.target));draw()}};q.oninput=draw;document.querySelector("#close").onclick=()=>document.querySelector("#modal").hidden=true;document.querySelector("#modal").onclick=e=>{if(e.target.id==="modal")e.currentTarget.hidden=true};document.querySelector("#menu").onclick=()=>document.querySelector("#nav").classList.toggle("open");document.querySelectorAll("nav a").forEach(a=>a.onclick=()=>document.querySelector("#nav").classList.remove("open"));draw();
